@@ -38,7 +38,9 @@ symbol = " "
 symbol = " "
 
 [gcloud]
-detect_env_vars = ["GOOGLE_APPLICATION_CREDENTIALS"]
+format = 'on [$symbol$project(\($region\))]($style) '
+# Only show the gcloud segment when mise sets one of these env vars
+detect_env_vars = ["CLOUDSDK_ACTIVE_CONFIG_NAME"]
 
 [hostname]
 ssh_symbol = " "
@@ -48,6 +50,7 @@ symbol = " "
 
 [kubernetes]
 disabled = false
+symbol = "🧊 "
 
 [lua]
 symbol = " "
@@ -113,3 +116,6 @@ symbol = " "
 
 [rust]
 symbol = " "
+
+[terraform]
+disabled = true

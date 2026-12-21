@@ -37,6 +37,11 @@ if cmd_exists fzf && ! completion_exists fzf; then
   eval "$(fzf --zsh)"
 fi
 
+#gcloud
+if cmd_exists gcloud && ! completion_exists gcloud; then
+  eval "$(cat /opt/homebrew/share/google-cloud-sdk/completion.zsh.inc)"
+fi
+
 # helm
 if cmd_exists helm && ! completion_exists helm; then
   eval "$(helm completion zsh)"
@@ -96,6 +101,12 @@ fi
 # stern
 if cmd_exists stern && ! completion_exists stern; then
   eval "$(stern --completion zsh)"
+fi
+
+# terraform
+if cmd_exists terraform; then
+  autoload -U +X bashcompinit && bashcompinit
+  complete -o nospace -C /opt/homebrew/bin/terraform terraform
 fi
 
 # tmux
@@ -161,6 +172,7 @@ alias ...="cd ../.."
 alias ..="cd .."
 
 alias g="git"
+alias lg="lazygit"
 alias ga="git add"
 alias gb="git branch"
 alias gc="git commit"
@@ -178,5 +190,7 @@ alias ll="ls -l"
 alias ls="ls -Gh"
 
 alias p3="python3"
-alias st='speedtest-cli'
+alias st="speedtest-cli"
+alias tf="terraform"
+alias tg="terragrunt"
 alias v="nvim"

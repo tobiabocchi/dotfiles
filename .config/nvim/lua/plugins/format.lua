@@ -26,6 +26,8 @@ return {
 			markdown = { "prettierd" },
 			python = { "isort", "black" },
 			sh = { "shfmt" },
+			typescript = { "prettierd" },
+			yaml = { "prettierd" },
 		},
 		-- Set up format-on-save
 		format_on_save = { timeout_ms = 500, lsp_fallback = true },

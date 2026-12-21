@@ -218,9 +218,9 @@ display-current-layout:
 #   key: t
 
 # Rerun the current layout's algorithm.
-# reevaluate-windows:
-#   mod: mod1
-#   key: z
+reevaluate-windows:
+  mod: mod1
+  key: r
 
 # Turn on or off focus-follows-mouse.
 # toggle-focus-follows-mouse:

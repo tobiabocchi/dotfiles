@@ -12,6 +12,8 @@ return {
 			-- TODO: look into quick-lint-js
 			markdown = { "markdownlint" },
 			python = { "pylint" },
+			terraform = { "tflint" },
+			typescript = { "eslint_d" },
 			yaml = { "yamllint" },
 		}
 		-- Additional linter config
