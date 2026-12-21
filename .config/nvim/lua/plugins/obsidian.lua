@@ -1,3 +1,5 @@
+local vault = vim.fn.expand("~/syncthing/tobiabocchi/vaults")
+
 return {
   "obsidian-nvim/obsidian.nvim",
   version = "*", -- recommended, use latest release instead of latest commit
@@ -6,8 +8,8 @@ return {
   event = {
     -- If you want to use the home shortcut '~' here you need to call 'vim.fn.expand'.
     -- E.g. "BufReadPre " .. vim.fn.expand "~" .. "/my-vault/**.md"
-    "BufReadPre " .. vim.fn.expand("~") .. "/syncthing/tobiabocchi/vaults/**.md",
-    "BufNewFile " .. vim.fn.expand("~") .. "/syncthing/tobiabocchi/vaults/**.md",
+    "BufReadPre " .. vault .. "/**.md",
+    "BufNewFile " .. vault .. "/**.md",
   },
   keys = {
     { "<Leader>od", "<cmd>Obsidian today<cr>", desc = "[O]bsidian [D]aily note" },
@@ -26,7 +28,7 @@ return {
     workspaces = {
       {
         name = "para",
-        path = "~/syncthing/tobiabocchi/vaults/para",
+        path = vault .. "/para",
       },
     },
     -- note_id_func = function(id, dir)
@@ -44,7 +46,7 @@ return {
     },
     ui = { enable = false },
     new_notes_location = "notes_subdir",
-    notes_subdir = vim.fn.expand("~/syncthing/tobiabocchi/vaults/para/new"),
+    notes_subdir = "new", -- relative to the vault root
     -- Optional, for templates (see below).
     picker = {
       -- Set your preferred picker. Can be one of 'telescope.nvim', 'fzf-lua', or 'mini.pick'.

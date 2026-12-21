@@ -1,12 +1,16 @@
 return {
   "mfussenegger/nvim-lint",
-  events = { "BufWritePost", "BufReadPost", "InsertLeave" },
   opts = {
     linters_by_ft = {
-      -- terraform = { "trivy" },
-      -- tf = { "trivy" },
       yaml = { "actionlint" },
-      -- htmldjango = { "djlint" },
+    },
+    linters = {
+      -- actionlint only understands GitHub Actions workflows
+      actionlint = {
+        condition = function(ctx)
+          return ctx.filename:find("/%.github/workflows/") ~= nil
+        end,
+      },
     },
   },
 }
