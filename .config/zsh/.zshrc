@@ -8,76 +8,48 @@ fi
 # Helper function to check if a command exists
 cmd_exists() { whence "$1" >/dev/null 2>&1; }
 
-# Helper function to check if completion already exists
-completion_exists() {
-  whence -w "_$1" >/dev/null 2>&1 || grep -q "_$1" "${XDG_DATA_HOME}/zsh/zcompdump" 2>/dev/null
-}
-
 if cmd_exists brew; then
   eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 fi
 
 # completion
-autoload -U compinit
+# brew's site-functions (on fpath via shellenv above) already provides most tool completions
+autoload -U compinit bashcompinit
 compinit -d "$XDG_DATA_HOME/zsh/zcompdump"
+bashcompinit
 zstyle ':completion:*' completer _extensions _complete _approximate
 zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*'
 zstyle -e ':completion:*:default' list-colors 'reply=("${PREFIX:+=(#bi)($PREFIX:t)(?)*==02=01}:${(s.:.)LS_COLORS}")'
 
 # command-specific setups
 
-# aws
-if cmd_exists aws; then
-  autoload bashcompinit && bashcompinit
-  complete -C "$(which aws_completer)" aws
-fi
-
-# fzf
-if cmd_exists fzf && ! completion_exists fzf; then
+# fzf (keybindings + completion)
+if cmd_exists fzf; then
   eval "$(fzf --zsh)"
 fi
 
-#gcloud
-if cmd_exists gcloud && ! completion_exists gcloud; then
-  eval "$(cat /opt/homebrew/share/google-cloud-sdk/completion.zsh.inc)"
+# gcloud (brew's copy has no #compdef header, so source it)
+if [[ -f /opt/homebrew/share/google-cloud-sdk/completion.zsh.inc ]]; then
+  source /opt/homebrew/share/google-cloud-sdk/completion.zsh.inc
 fi
 
-# helm
-if cmd_exists helm && ! completion_exists helm; then
-  eval "$(helm completion zsh)"
-fi
-
-# hugo
-if cmd_exists hugo && ! completion_exists hugo; then
-  eval "$(hugo completion zsh)"
-fi
-
-# kubectl
-if cmd_exists kubectl; then
-  if ! completion_exists kubectl; then
-    eval "$(kubectl completion zsh)"
-  fi
-  if cmd_exists kubecolor; then
-    # Make "kubecolor" borrow the same completion logic as "kubectl"
-    compdef kubecolor=kubectl
-  fi
+# kubecolor borrows kubectl's completion
+if cmd_exists kubecolor; then
+  compdef kubecolor=kubectl
 fi
 
 # kubectl-krew
-if cmd_exists kubctl-krew; then
+if cmd_exists kubectl-krew; then
   export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 fi
 
 # mise
 if cmd_exists mise; then
-  if ! completion_exists mise; then
-    eval "$(mise completion zsh)"
-  fi
   eval "$(mise activate zsh)"
 fi
 
-# pluto
-if cmd_exists pluto && ! completion_exists pluto; then
+# pluto (not in brew's site-functions)
+if cmd_exists pluto; then
   eval "$(pluto completion zsh --no-footer)"
 fi
 
@@ -90,23 +62,17 @@ if [[ -f $HOME/.pyenv ]]; then
 fi
 
 # starship, install if missing
-if ! cmd_exists starship; then
-  curl -sS https://starship.rs/install.sh | sh
+if ! cmd_exists starship && cmd_exists brew; then
+  brew install starship
 fi
 
 if cmd_exists starship; then
   eval "$(starship init zsh)"
 fi
 
-# stern
-if cmd_exists stern && ! completion_exists stern; then
-  eval "$(stern --completion zsh)"
-fi
-
 # terraform
 if cmd_exists terraform; then
-  autoload -U +X bashcompinit && bashcompinit
-  complete -o nospace -C /opt/homebrew/bin/terraform terraform
+  complete -o nospace -C terraform terraform
 fi
 
 # tmux

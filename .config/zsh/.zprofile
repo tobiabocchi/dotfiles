@@ -8,6 +8,6 @@ else
 fi
 
 # Load secrets for login shells
-if [[ -f ../dotfiles-secret/secret-zshrc ]]; then
-  source ../dotfiles-secret/secret-zshrc
+if [[ -f $XDG_CONFIG_HOME/dotfiles-secret/secret-zshrc ]]; then
+  source $XDG_CONFIG_HOME/dotfiles-secret/secret-zshrc
 fi
